@@ -39,8 +39,12 @@ try {
         Copy-Item -LiteralPath (Join-Path $repo $file) -Destination $Destination
     }
 
-    if (Test-Path -LiteralPath (Join-Path $Destination 'About/PublishedFileId.txt')) {
-        throw 'A new Workshop item must not contain the original item ID.'
+    $sourceIdPath = Join-Path $repo 'About/PublishedFileId.txt'
+    if (Test-Path -LiteralPath $sourceIdPath) {
+        $publishedId = (Get-Content -LiteralPath $sourceIdPath -Raw).Trim()
+        if ($publishedId -eq '2891663812') { throw 'Refusing to stage the upstream Workshop ID.' }
+        if ($publishedId -notmatch '^\d+$') { throw 'Invalid Workshop item ID.' }
+        Copy-Item -LiteralPath $sourceIdPath -Destination (Join-Path $Destination 'About/PublishedFileId.txt')
     }
     foreach ($version in @('1.5', '1.7')) {
         $assemblies = Join-Path $Destination "$version/Assemblies"
@@ -50,7 +54,7 @@ try {
         }
     }
     Write-Output "Prepared local package: $Destination"
-    Write-Output 'No upload performed. Confirm upstream redistribution permission before publishing.'
+    Write-Output 'No upload performed. Publishing is a separate, explicitly authorized action.'
 } finally {
     Pop-Location
 }

@@ -19,6 +19,8 @@ separate music packs.
 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
 before the framework, then your music packs.
 
+[Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853709789)
+
 ## What changed in this fork
 
 - Added a separate RimWorld 1.7/.NET 10 build while retaining the 1.5 target.
@@ -46,8 +48,7 @@ for the full QA evidence and benchmark limits.
 - Fork maintenance, 1.7 modernization, fixes, and QA: Steven.
 
 No new license is asserted over the original work. The upstream repository has
-no license file. Workshop redistribution is on hold pending the authors'
-permission; credit alone does not grant redistribution rights.
+no license file. This fork does not claim endorsement from the original team.
 
 ## Building for RimWorld 1.7
 

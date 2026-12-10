@@ -1,8 +1,7 @@
 # Publishing the fork
 
-Workshop publication is on hold pending the original authors' permission.
-Upstream has no license file. Keep the permission record with the release notes;
-do not describe credit or the fact that this is a mod as permission.
+Publish only when the maintainer has explicitly authorized a release. The
+original authors retain credit and their rights in the upstream work.
 
 ## Prepare a local package
 
@@ -17,18 +16,22 @@ The command builds both targets, creates a new `dist/Workshop-<timestamp>`
 directory, and copies only runtime content and player documentation. It never
 uploads. `dist/` is gitignored. It never changes your normal mod list or saves.
 
-The source retains `About/PublishedFileId.txt` as an upstream identifier. The
-staged package intentionally omits it: **2891663812 belongs to the original
-Music Expanded Team item and must never be used as this fork's upload ID.**
+The source records this fork's item ID **3853709789** in
+`About/PublishedFileId.txt`; staged updates retain it.
+**2891663812 belongs to the original Music Expanded Team item and must never
+be used as this fork's upload ID.**
 
-## After permission is confirmed
+Published listing: https://steamcommunity.com/sharedfiles/filedetails/?id=3853709789
+
+## Publish the authorized release
 
 1. Use the staged package, not the git checkout. Move it into a temporary/test
    Mods directory or install it as a local mod after backing up any existing
    local copy. Keep only one copy of `musicexpanded.framework` enabled.
 2. In RimWorld's Mods window, select **Music Expanded Framework - Forked**
-   and use **Upload to Steam Workshop**. Create a new item. Do not update the
-   original authors' listing. Prefer private visibility until metadata is checked.
+   and use **Update on Steam Workshop** for item **3853709789**. Do not update
+   the original authors' listing. For a deliberately separate new item, omit
+   PublishedFileId.txt from that new package only.
 3. Use title **Music Expanded Framework - Forked [1.7]** and the BBCode in
    `Publishing/workshop-description.txt`. Use `Publishing/change-notes.txt`
    for the initial change notes.
@@ -51,7 +54,7 @@ Music Expanded Team item and must never be used as this fork's upload ID.**
 
 GitHub build artifacts remain available from the Build workflow. Public GitHub
 releases are manual through the Release workflow; merging branding or code
-must not automatically publish a redistributable build while permission is unresolved.
+must not automatically publish a redistributable build without an explicit release action.
 
 ## Credit and support
 
