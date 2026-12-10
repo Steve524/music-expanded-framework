@@ -1,0 +1,53 @@
+[h1]Music Expanded Framework - Forked [1.7][/h1]
+An independently maintained RimWorld 1.7 fork of Music Expanded Framework.
+
+[b]Original framework by the Music Expanded Team: JME, Caaz, Odeum, Pphhyy the great, Zylle, and upstream contributors. Fork maintenance and 1.7 updates by Steven.[/b]
+
+This is a separate fork, not an official update from the original authors.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2891663812]Original Workshop item[/url] | [url=https://github.com/Music-Expanded/music-expanded-framework]Original source[/url]
+
+[h2]What it does[/h2]
+[list]
+[*]Choose multiple enabled music themes in mod settings.
+[*]Play tracks for battles, incidents, the main menu, credits, named colonists, and custom cues supplied by packs.
+[*]Use optional continuous music, or enable "Vanilla Music Update" for vanilla-style timing.
+[*]Choose a theme for sound replacements and optionally show the currently playing track.
+[*]Keep a generated vanilla theme available alongside music packs.
+[/list]
+This is a framework, not a soundtrack pack. Extra music is supplied by separate packs; their assets and permissions remain their authors' responsibility.
+
+[h2]Changes in this fork[/h2]
+[list]
+[*]Added a dedicated RimWorld 1.7/.NET 10 build and kept the RimWorld 1.5 build target separate.
+[*]Fixed tracks accumulating after menu music restarts and errors when enabling an already enabled theme.
+[*]Restored vanilla fallback when a selected sound theme is no longer installed.
+[*]Fixed empty menu previews and zero-weight cues attempting to play a missing song.
+[*]Preserved royal-title restrictions when converting vanilla songs.
+[*]Simplified sound replacement, retaining first-match priority and restoration of original sounds.
+[/list]
+
+[h2]Install and load order[/h2]
+[list]
+[*]Install [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url].
+[*]Enable Harmony, then this framework, then your music packs.
+[*][b]Enable either this fork OR the original Music Expanded Framework, never both.[/b] They intentionally share the package ID musicexpanded.framework so existing packs can find their framework dependency.
+[*]Open Music Expanded in mod settings to enable themes and choose sound replacements.
+[/list]
+The framework itself does not require DLC. A music pack may have its own requirements. Do not add the original framework as a required Workshop item for this fork.
+
+[h2]Compatibility and testing[/h2]
+Tested in RimWorld 1.7.5028 with a neutral example theme and real game audio: menu previews, sound restoration, track rollover, mute/volume, pause, custom/battle cues, and a real raid. A second pass loaded all installed DLC, Multiplayer, Allow Tool, RimHUD, Smarter Construction, HugsLib, and VEF.
+
+Multiplayer was loaded in a single-player test; a networked session has not been verified. Every third-party pack and DLC music sequence has not been tested. The 1.5 target was compiled, not tested in a running 1.5 game. The new listing should carry the 1.7 tag rather than imply all legacy versions were retested.
+
+[h2]Support and source[/h2]
+[url=https://github.com/Steve524/music-expanded-framework]Fork source and documentation[/url]
+[url=https://github.com/Steve524/music-expanded-framework/issues]Report a fork issue[/url]
+Please include your game version, mod list, Player.log, enabled themes, and reproduction steps. Send issues about this fork here rather than asking the original authors to support it.
+
+[h2]Credits[/h2]
+Original design, implementation, and framework: Music Expanded Team - JME, Caaz, Odeum, Pphhyy the great, Zylle, and upstream contributors.
+Upstream credits Oχιά ℵ for investigating VEF compatibility and Linkedx92 for the original preview artwork. This listing uses new AI-generated fork artwork, not the original preview.
+Fork maintenance, modernization, fixes, and QA: Steven.
+
+RimWorld is by Ludeon Studios. This is an unofficial community mod. No ownership of the original framework or its authors' work is claimed.

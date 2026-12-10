@@ -1,16 +1,62 @@
-# Releasing
+# Publishing the fork
 
-0. Bump the version field in the csproj, so that the version is set correctly on the assembly.
-1. Go the [latest workflow on the main branch](https://github.com/Music-Expanded/music-expanded-framework/actions?query=branch%3Amain)
-2. Download the artifact on that workflow titled `MusicExpandedFramework`.
-3. Unzip that as a folder into your Mod folder.
-    - You can find the mod folder in steam by clicking on the gear icon of Steam, under `Manage > Browse Local Files` The mod folder will be titled `Mods`
-    - The final file structure to this file should be something like `RimWorld/Mods/MusicExpandedFramework/RELEASING.md`
-4. Start RimWorld
-5. In the mod list, find `ModExpandedFramework` and hit the `Upload to Steam Workshop` button.
-    - If this is the first time the mod is released, it'll add a file, `About/PublishedFileId.txt`. We're going to want that in the repo so pass it to Caaz or upload that to the repo.
-6. Update Github Release. (Optional, but nice to have.)
-    - Create a new release. Give it a tag of whatever the version currently is.
-    - Get the zip from the download before, upload it to the attachments selection
-    - Optionally add some change notes and a title
-    - Save
+Workshop publication is on hold pending the original authors' permission.
+Upstream has no license file. Keep the permission record with the release notes;
+do not describe credit or the fact that this is a mod as permission.
+
+## Prepare a local package
+
+Run from the repository root:
+
+```powershell
+./Publishing/Prepare-Workshop.ps1
+```
+
+If dotnet is not on PATH, pass `-Dotnet` with the installed SDK executable.
+The command builds both targets, creates a new `dist/Workshop-<timestamp>`
+directory, and copies only runtime content and player documentation. It never
+uploads. `dist/` is gitignored. It never changes your normal mod list or saves.
+
+The source retains `About/PublishedFileId.txt` as an upstream identifier. The
+staged package intentionally omits it: **2891663812 belongs to the original
+Music Expanded Team item and must never be used as this fork's upload ID.**
+
+## After permission is confirmed
+
+1. Use the staged package, not the git checkout. Move it into a temporary/test
+   Mods directory or install it as a local mod after backing up any existing
+   local copy. Keep only one copy of `musicexpanded.framework` enabled.
+2. In RimWorld's Mods window, select **Music Expanded Framework - Forked**
+   and use **Upload to Steam Workshop**. Create a new item. Do not update the
+   original authors' listing. Prefer private visibility until metadata is checked.
+3. Use title **Music Expanded Framework - Forked [1.7]** and the BBCode in
+   `Publishing/workshop-description.txt`. Use `Publishing/change-notes.txt`
+   for the initial change notes.
+4. Use `Branding/workshop-thumbnail.png` as the main preview. The staging script
+   places it at `About/Preview.png`; it is below Steam's 1 MB image limit.
+   `Branding/banner.png` and `Branding/icon.png` are full-resolution originals
+   for the README and optional gallery use. Retain their PNG originals.
+5. Add **Harmony** (Workshop **2009463077**) as the required item. Do not add
+   the original framework as a required item. The framework itself requires no DLC.
+6. Use Workshop tags **Mod** and **1.7**. The code retains older-version targets,
+   but this new listing should not imply the legacy versions were live-tested.
+   GitHub topics are separate: rimworld, rimworld-mod, rimworld-1-7, music, audio,
+   modding, framework, csharp, harmony, fork.
+7. Verify the credits and links, fork warning, load order, dependency, preview,
+   tags, actual package contents and visibility. Accept Steam's Workshop terms
+   using the publishing account if Steam requires it.
+8. Record the newly assigned item ID from the uploaded package and add the new
+   Workshop URL to the fork README and GitHub About homepage. Never substitute
+   the original item URL as though it were this fork's listing.
+
+GitHub build artifacts remain available from the Build workflow. Public GitHub
+releases are manual through the Release workflow; merging branding or code
+must not automatically publish a redistributable build while permission is unresolved.
+
+## Credit and support
+
+Original framework: Music Expanded Team - JME, Caaz, Odeum, Pphhyy the great,
+Zylle, and upstream contributors. Fork maintenance and 1.7 work: Steven.
+The README and Workshop copy link both the upstream source and original item.
+New banner/icon artwork was generated with the built-in imagegen tool; see
+`Branding/PROMPTS.md`. No license is invented for the original framework.

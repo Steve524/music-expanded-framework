@@ -1,0 +1,13 @@
+Initial fork release for RimWorld 1.7.
+
+Original framework by the Music Expanded Team: JME, Caaz, Odeum, Pphhyy the great, Zylle, and upstream contributors. Fork maintained by Steven.
+
+- Dedicated 1.7/.NET 10 build; retained the separate 1.5 target.
+- Fixed duplicated tracks on repeated initialization and repeated enabling.
+- Restored missing sound-theme fallback to vanilla.
+- Fixed empty menu previews and zero-weight cue playback.
+- Preserved vanilla song royal-title restrictions.
+- Simplified sound replacement while keeping first-match priority and correct restoration.
+- Added focused property tests; completed live menu, gameplay, audio-state, and raid QA on 1.7.
+
+Use this fork OR the original framework, never both. Requires Harmony. Additional soundtracks require separate music packs.
