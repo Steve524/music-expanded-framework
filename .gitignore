@@ -3,6 +3,8 @@ obj
 
 # Ignore recently built files
 /1.4/Assemblies
+/1.5/Assemblies
+/1.7/Assemblies
 
 # Ignore editor files
 .vscode

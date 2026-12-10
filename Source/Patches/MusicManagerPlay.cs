@@ -29,8 +29,8 @@ namespace MusicExpanded.Patches
                 // Check if "RunInBackground" is disabled and "vanillaMusicUpdate" is false
                 if (!Verse.Prefs.RunInBackground && !Core.settings.vanillaMusicUpdate)
                 {
-                    // Log an error message and set "vanillaMusicUpdate" to true for compatibility
-                    Log.Error("Using Music Expanded Framework while RimWorld's setting \"RunInBackground\" is disabled is known to cause issues! Enabling \"vanillaMusicUpdate\" setting in Music Expanded Framework settings to ensure proper compatibility. If you'd like to use our custom update, enable RimWorld's \"Run In Background\" setting, and disable Music Expanded Frameworks's \"Vanilla Music Update\"");
+                    // Warn and use the compatible update mode without reporting a fatal error.
+                    Log.Warning("Using Music Expanded Framework while RimWorld's setting \"RunInBackground\" is disabled is known to cause issues! Enabling \"vanillaMusicUpdate\" setting in Music Expanded Framework settings to ensure proper compatibility. If you'd like to use our custom update, enable RimWorld's \"Run In Background\" setting, and disable Music Expanded Frameworks's \"Vanilla Music Update\"");
                     Core.settings.vanillaMusicUpdate = true;
                 }
                 //// Get the forced song

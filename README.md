@@ -1,6 +1,21 @@
 # Music Expanded Framework
 This mod overhauls how music functions in RimWorld! It ensures there's always a track playing and introduces cues for specific tracks to play.
 
+## Building for RimWorld 1.7
+
+Install the .NET 10 SDK, then run `dotnet build --configuration Release`.
+The build targets RimWorld 1.7.5028 and writes `1.7/Assemblies/MusicExpanded.dll`.
+It also keeps the .NET Framework 4.7.2 build for RimWorld 1.5.4409 in
+`1.5/Assemblies/MusicExpanded.dll`.
+Game reference assemblies and Harmony are compile-time dependencies; install the
+Harmony mod separately when playing. Do not copy game DLLs or `0Harmony.dll` into
+this mod's assembly folder.
+
+To install a build, use the `MusicExpandedFramework` artifact from the Build
+workflow. It includes `About`, `loadFolders.xml`, shared content, and the versioned
+assembly folders. Keep that folder structure intact. Older game versions use
+their own folders; the .NET 10 assembly is loaded only on 1.7.
+
 # Defs
 
 # Logic
