@@ -38,7 +38,7 @@ The framework itself does not require DLC. A music pack may have its own require
 [h2]Compatibility and testing[/h2]
 Tested in RimWorld 1.7.5028 with a neutral example theme and real game audio: menu previews, sound restoration, track rollover, mute/volume, pause, custom/battle cues, and a real raid. A second pass loaded all installed DLC, Multiplayer, Allow Tool, RimHUD, Smarter Construction, HugsLib, and VEF.
 
-Multiplayer was loaded in a single-player test; a networked session has not been verified. Every third-party pack and DLC music sequence has not been tested. The 1.5 target was compiled, not tested in a running 1.5 game. The new listing should carry the 1.7 tag rather than imply all legacy versions were retested.
+Multiplayer was loaded in a single-player test; a networked session has not been verified. Every third-party pack and DLC music sequence has not been tested. The 1.5 target was compiled, not tested in a running 1.5 game. This listing targets RimWorld 1.7; legacy game versions were not retested.
 
 [h2]Support and source[/h2]
 [url=https://github.com/Steve524/music-expanded-framework]Fork source and documentation[/url]
