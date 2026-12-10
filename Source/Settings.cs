@@ -19,13 +19,14 @@ namespace MusicExpanded
         private static float ThemeSelectionHeight = 180f;
         private static float ThemeSelectorHeight =>
             DefDatabase<ThemeDef>.AllDefsListForReading.Count() * ThemeSelectionHeight;
-        public ThemeDef SoundTheme => DefDatabase<ThemeDef>.GetNamedSilentFail(selectedSoundTheme);
+        public ThemeDef SoundTheme => DefDatabase<ThemeDef>.GetNamedSilentFail(selectedSoundTheme) ?? ThemeDef.VanillaTheme;
         public override void ExposeData()
         {
             Scribe_Values.Look(ref showNowPlaying, "showNowPlaying", true);
             Scribe_Values.Look(ref vanillaMusicUpdate, "vanillaMusicUpdate", false);
             Scribe_Values.Look(ref selectedSoundTheme, "selectedSoundTheme", "ME_Vanilla");
             Scribe_Collections.Look(ref enabledThemes, "enabledThemes", LookMode.Value, LookMode.Value);
+            if (enabledThemes == null) enabledThemes = new Dictionary<string, bool>();
         }
         public void Build(Rect container)
         {
@@ -136,8 +137,11 @@ namespace MusicExpanded
         }
         public void Enable(ThemeDef theme, bool preview = false)
         {
-            enabledThemes.Add(theme.defName, true);
-            TrackManager.Add(theme);
+            if (!enabledThemes.TryGetValue(theme.defName, false))
+            {
+                enabledThemes[theme.defName] = true;
+                TrackManager.Add(theme);
+            }
             if (preview) theme.Preview();
         }
         public void Disable(ThemeDef theme)

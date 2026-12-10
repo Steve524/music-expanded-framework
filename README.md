@@ -16,6 +16,12 @@ workflow. It includes `About`, `loadFolders.xml`, shared content, and the versio
 assembly folders. Keep that folder structure intact. Older game versions use
 their own folders; the .NET 10 assembly is loaded only on 1.7.
 
+For the property checks, install RimWorld 1.7 and run
+`dotnet run --project Tests/Properties.csproj --configuration Release`.
+For a different game location, add `-p:RimWorldDir="/path/to/RimWorld"`.
+These checks use the installed game's real types without starting its graphics
+or audio engine. Live playback still needs an in-game check.
+
 # Defs
 
 # Logic

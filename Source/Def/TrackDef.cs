@@ -69,6 +69,7 @@ namespace MusicExpanded
             track.tense = song.tense;
             track.allowedTimeOfDay = song.allowedTimeOfDay;
             track.allowedSeasons = song.allowedSeasons;
+            track.minRoyalTitle = song.minRoyalTitle;
             track.clip = song.clip;
 
             // Since this track is generated via vanilla SongDef, it feels safe to assume it'll use vanillaLogic.
