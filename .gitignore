@@ -12,3 +12,6 @@ bin
 .vs
 *.sln
 *.DotSettings.user
+
+# Locally staged Workshop package (never upload source or QA tooling)
+/dist/

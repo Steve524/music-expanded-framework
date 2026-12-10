@@ -1,4 +1,4 @@
-﻿name: Build
+name: Build
 
 on:
   workflow_call: {}
@@ -24,6 +24,7 @@ jobs:
           1.5
           1.7
           About
+          Branding
           Defs
           Patches
           Textures

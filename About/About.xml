@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ModMetaData>
-    <name>Music Expanded Framework</name>
-    <description><![CDATA[This mod overhauls how music functions in RimWorld! It ensures there's always a track playing and introduces cues for specific tracks to play.]]>
+    <name>Music Expanded Framework - Forked</name>
+    <description><![CDATA[An independently maintained fork of Music Expanded Framework, modernized for RimWorld 1.7.
+
+Music themes, event and battle cues, optional continuous playback, and theme sound replacement. Includes a generated vanilla theme; additional soundtracks require separate music packs.
+
+Original framework: Music Expanded Team — JME, Caaz, Odeum, Pphhyy the great, Zylle, and upstream contributors. Fork maintenance and 1.7 updates: Steven. This is not an official release by the original team.
+
+Fork changes: separate 1.7/.NET 10 build; fixes for duplicate/repeated theme activation, missing sound-theme fallback, empty menu previews and zero-weight cues; preserved royal-title restrictions; simplified sound replacement.
+
+Requires Harmony. Enable this fork OR the original framework, never both; both use musicexpanded.framework. Load Harmony first, then the framework, then music packs.
+
+Source, changes and support: https://github.com/Steve524/music-expanded-framework
+Original: https://steamcommunity.com/sharedfiles/filedetails/?id=2891663812]]>
     </description>
-    <author>JME, Caaz, Odeum, Pphhyy the great, Zylle</author>
+    <author>JME, Caaz, Odeum, Pphhyy the great, Zylle; Steven (fork maintenance)</author>
+    <url>https://github.com/Steve524/music-expanded-framework</url>
     <packageId>musicexpanded.framework</packageId>
     <supportedVersions>
         <li>1.3</li>
@@ -14,7 +26,7 @@
     <loadAfter>
         <li>brrainz.harmony</li>
     </loadAfter>
-    <modDependencies>        
+    <modDependencies>
         <li>
             <packageId>brrainz.harmony</packageId>
             <displayName>Harmony</displayName>
