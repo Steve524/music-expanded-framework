@@ -1,5 +1,6 @@
 # Ignore dotnet files
 obj
+bin
 
 # Ignore recently built files
 /1.4/Assemblies

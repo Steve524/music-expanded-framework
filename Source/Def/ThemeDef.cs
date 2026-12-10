@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
@@ -11,7 +11,7 @@ namespace MusicExpanded
 {
     public class ThemeDef : Def
     {
-        public List<TrackDef> tracks;
+        public List<TrackDef> tracks = new List<TrackDef>();
         public List<SoundDef> sounds = new List<SoundDef>();
         public string iconPath;
 
@@ -65,27 +65,22 @@ namespace MusicExpanded
         // Define a public method called Preview which plays a random song from the theme
         public void Preview()
         {
-            try
+            if (Current.ProgramState == ProgramState.Playing)
             {
-                MusicManagerPlay manager = Find.MusicManagerPlay; // get the current music manager (used in gameplay)
-                if (manager != null && manager.IsPlaying)
-                    manager.ForcePlaySong(tracks.RandomElement() as SongDef, false); // start playing a random track from the theme's tracks list
+                MusicManagerPlay playManager = Find.MusicManagerPlay;
+                if (playManager != null && playManager.IsPlaying && tracks.Count != 0)
+                    playManager.ForcePlaySong(tracks.RandomElement(), false);
+                return;
             }
-            catch
-            {
-                // if the above code fails (e.g. the game is not in gameplay mode), use the entry music manager instead
-                MusicManagerEntry manager = Find.MusicManagerEntry;
-                AudioSource audioSource = Patches.MusicManagerEntry.audioSourceField.GetValue(manager) as AudioSource; // get the audio source of the entry music manager
 
-                SongDef menuSong = tracks.Where(track => track.cue == Cue.MainMenu).RandomElement() as SongDef; // get a random track with the cue "MainMenu" from the theme's tracks list
-                if (menuSong == null) // if no tracks with the cue "MainMenu" were found, use the default entry song
-                    menuSong = SongDefOf.EntrySong;
-
-                audioSource.clip = menuSong.clip; // set the audio clip of the audio source to the selected track
-                audioSource.Stop(); // stop playing any previous music
-
-                Patches.MusicManagerEntry.startPlaying.Invoke(manager, null); // start playing the new track
-            }
+            MusicManagerEntry entryManager = Find.MusicManagerEntry;
+            AudioSource audioSource = Patches.MusicManagerEntry.audioSourceField.GetValue(entryManager) as AudioSource;
+            if (audioSource == null) return;
+            var menuTracks = tracks.Where(track => track.cue == Cue.MainMenu).ToList();
+            SongDef menuSong = menuTracks.Count == 0 ? SongDefOf.EntrySong : menuTracks.RandomElement();
+            audioSource.clip = menuSong.clip;
+            audioSource.Stop();
+            Patches.MusicManagerEntry.startPlaying.Invoke(entryManager, null);
         }
     }
 }

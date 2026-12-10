@@ -15,10 +15,8 @@ namespace MusicExpanded
         // Play a random track from the given list of tracks
         public static bool PlayTrack(IEnumerable<TrackDef> tracks)
         {
-            if (!tracks.Any()) // if there are no tracks to play, return false
+            if (!tracks.TryRandomElementByWeight(s => s.commonality, out TrackDef track))
                 return false;
-            // choose a random track weighted by commonality
-            tracks.TryRandomElementByWeight((TrackDef s) => s.commonality, out TrackDef track);
             // start playing the chosen track
             Find.MusicManagerPlay.ForcePlaySong(track as SongDef, false); 
             return true;

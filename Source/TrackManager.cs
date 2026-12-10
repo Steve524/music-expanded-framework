@@ -57,16 +57,10 @@ namespace MusicExpanded
         {
             // Generate the vanilla theme.
             ThemeDef.GenerateVanillaTheme();
-            try {
-                // Add tracks from all the enabled themes to the list of tracks.
-                foreach (ThemeDef theme in DefDatabase<ThemeDef>.AllDefsListForReading)
-                {
-                    if (Core.settings.enabledThemes.TryGetValue(theme.defName, false))
-                    {
-                        Add(theme);
-                    }
-                }
-            } catch {}
+            tracks.Clear();
+            foreach (ThemeDef theme in DefDatabase<ThemeDef>.AllDefsListForReading)
+                if (Core.settings.enabledThemes.TryGetValue(theme.defName, false))
+                    Add(theme);
         }
     }
 }

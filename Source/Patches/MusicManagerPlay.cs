@@ -33,14 +33,6 @@ namespace MusicExpanded.Patches
                     Log.Warning("Using Music Expanded Framework while RimWorld's setting \"RunInBackground\" is disabled is known to cause issues! Enabling \"vanillaMusicUpdate\" setting in Music Expanded Framework settings to ensure proper compatibility. If you'd like to use our custom update, enable RimWorld's \"Run In Background\" setting, and disable Music Expanded Frameworks's \"Vanilla Music Update\"");
                     Core.settings.vanillaMusicUpdate = true;
                 }
-                //// Get the forced song
-                //System.Object forcedSong = MusicManagerPlay.songWasForced.GetValue(__instance);
-                //// If there is a forced song, show it and return
-                //if (forcedSong != null)
-                //{
-                //    Utilities.ShowNowPlaying(forcedSong as SongDef);
-                //    return true;
-                //}
                 // Get the last started song
                 SongDef lastTrack = MusicManagerPlay.currentSong.GetValue(__instance) as SongDef;
                 IEnumerable<TrackDef> tracks = null;
